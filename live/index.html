@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Everything — live</title>
+<style>
+body{font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;padding:40px 20px;background:#0f1115;color:#e8e8ea}
+main{max-width:520px;margin:0 auto}p{color:#a8acb3}
+</style>
+</head>
+<body>
+<main><h1>Everything</h1><p id="s">Loading the live page…</p>
+<noscript><p>This page needs JavaScript: it loads the newest copy of the live page.</p></noscript></main>
+<script>
+(async () => {
+  const say = t => { document.getElementById("s").textContent = t; };
+  const url = "https://res.cloudinary.com/kmbptzvg/raw/upload/clip-engine/hub/public.txt";
+  let r;
+  try { r = await fetch(url + "?t=" + Date.now(), {cache: "no-store"}); } catch (e) {}
+  if (!r || !r.ok) { try { r = await fetch(url, {cache: "no-store"}); } catch (e) {} }
+  if (!r || !r.ok) { say("Couldn't load the live page (" + (r ? r.status : "offline") + "). Try again in a minute."); return; }
+  let html = "";
+  try { html = await r.text(); } catch (e) {}
+  if (!/^\s*<!doctype html>/i.test(html)) { say("The live page file is damaged. Try again in a minute."); return; }
+  document.open(); document.write(html); document.close();
+})();
+</script>
+</body>
+</html>
