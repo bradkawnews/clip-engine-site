@@ -25,12 +25,13 @@ main{max-width:520px;margin:0 auto}p{color:#a8acb3}
     say("This page opens only from its full link."); return;
   }
   const b = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), x => x.charCodeAt(0));
-  const url = `https://res.cloudinary.com/${c}/raw/upload/clip-engine/hub/${n}.bin`;
+  const url = `https://res.cloudinary.com/${c}/raw/upload/clip-engine/hub/${n}.txt`;
   let r;
   try { r = await fetch(url + "?t=" + Date.now(), {cache: "no-store"}); } catch (e) {}
   if (!r || !r.ok) { try { r = await fetch(url, {cache: "no-store"}); } catch (e) {} }
   if (!r || !r.ok) { say("Couldn't load the page (" + (r ? r.status : "offline") + "). Try again in a minute."); return; }
-  const blob = new Uint8Array(await r.arrayBuffer());
+  let blob;
+  try { blob = b((await r.text()).trim()); } catch (e) { say("The page file is damaged."); return; }
   if (String.fromCharCode(...blob.slice(0, 4)) !== "EVW1") { say("The page file is damaged."); return; }
   try {
     const key = await crypto.subtle.importKey("raw", b(k), "AES-GCM", false, ["decrypt"]);
