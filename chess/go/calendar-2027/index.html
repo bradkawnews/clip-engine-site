@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="4;url=../../#calendar-2027">
+<title>365: the 2027 Chess Puzzle Calendar</title></head>
+<body style="background:#0B0B0D;color:#F4F4F0;font:16px system-ui;padding:40px;text-align:center">
+<p>Opening <a style="color:#D8FF3A" href="../../#calendar-2027">365: the 2027 Chess Puzzle Calendar</a>&hellip;</p>
+<script>
+const go=u=>location.replace(u);
+fetch("https://res.cloudinary.com/kmbptzvg/raw/upload/clip-engine/hub/store.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null)
+ .then(s=>go(s&&Array.isArray(s.listed)?(s.listed.includes("calendar-2027")?"https://findthemove.gumroad.com/l/calendar-2027":"../../#calendar-2027"):"../../#calendar-2027"))
+ .catch(()=>go("../../#calendar-2027"));
+</script></body></html>
